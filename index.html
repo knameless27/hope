@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="DMO Ortho — demo interactiva de gestión para clínicas de ortodoncia.">
+  <title>DMO Ortho · Gestión clínica</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/storage.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <div class="demo-ribbon"><span class="pulse"></span> Entorno de demostración <span class="ribbon-sep">·</span> Datos ficticios, no usar con pacientes reales</div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="DMO Ortho inicio"><span class="brand-mark">d</span><span class="brand-copy"><b>DMO</b><small>ORTHO</small></span></a>
+      <div class="clinic-switch"><span class="clinic-avatar">SP</span><span><b id="clinicNameSide">Sonrisa Perfecta</b><small>Neiva · Sede principal</small></span><span class="chevron">⌄</span></div>
+      <div class="nav-caption">ESPACIO DE TRABAJO</div>
+      <nav class="nav-list" id="navigation" aria-label="Navegación principal"></nav>
+      <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">i</div><b>¿Primera vez aquí?</b><p>Explora la demo con datos de ejemplo.</p><button class="text-button" id="tourButton">Recorrido rápido <span>→</span></button></div><button class="user-row" id="userButton"><span class="user-avatar">CM</span><span><b>Camila Méndez</b><small>Administradora</small></span><span class="more">···</span></button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="icon-button mobile-menu" id="menuToggle" aria-label="Abrir menú">☰</button><div class="breadcrumb"><span>Clínica</span><span class="crumb-slash">/</span><b id="pageCrumb">Dashboard</b></div><div class="top-actions"><div class="today-label" id="todayLabel"></div><button class="icon-button search-trigger" id="globalSearch" aria-label="Buscar">⌕</button><button class="icon-button notification-button" id="notifications" aria-label="Notificaciones">♧<i></i></button><span class="top-divider"></span><button class="profile-trigger" id="profileTrigger"><span class="user-avatar small">CM</span><span><b>Camila Méndez</b><small>Administradora</small></span><span class="chevron">⌄</span></button></div></header>
+      <section id="view" class="view" tabindex="-1"></section>
+    </main>
+  </div>
+  <div id="modalRoot"></div><div id="toastRegion" class="toast-region" aria-live="polite"></div>
+</body>
+</html>

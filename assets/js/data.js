@@ -1,0 +1,14 @@
+/* Datos ficticios exclusivamente para la demostración. */
+(function(){
+  const names=['Valentina Rojas','Santiago Cabrera','Mariana Torres','Juan David Ortiz','Isabella Muñoz','Samuel Vargas','Luciana Herrera','Nicolás Ramírez','Gabriela Castro','Mateo Salazar','Laura Cárdenas','Andrés Pardo','Sofía Beltrán','Tomás Lozano','Juliana Rincón','Emiliano Gil','Manuela Peña','Daniela Suárez','Felipe Acosta','Antonella Reyes'];
+  const professionals=['Dra. Laura Méndez','Dr. Andrés Silva','Dra. Paula Rojas'];
+  const today=new Date(); const iso=(d)=>{const x=new Date(d);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+  const shift=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+  const patients=names.map((name,i)=>({id:'p'+(i+1),name,document:'10'+String(4837200+i*137).padStart(8,'0'),phone:'+57 300 000 '+String(1020+i).slice(-4),email:`paciente${i+1}@demo-dmo.co`,birth:`${String(4+i%23).padStart(2,'0')}/${String(1+i%12).padStart(2,'0')}/${1990+i%15}`,joined:shift(-100+i*3),professional:professionals[i%3],status:i<16?'Activo':i<18?'En pausa':'Finalizado',treatment:i<10?'Ortodoncia convencional':i<15?'Alineadores':'Retenedores'}));
+  const appointments=Array.from({length:15},(_,i)=>({id:'a'+(i+1),patientId:patients[i%patients.length].id,professional:professionals[i%3],date:shift(i%3),time:['08:00','09:00','10:30','11:30','14:00','15:00','16:00'][i%7],duration:45,type:['Control ortodóntico','Valoración inicial','Ajuste de aparatología'][i%3],status:['Confirmada','Confirmada','Pendiente','Atendida','En atención'][i%5],notes:'Registro administrativo de demostración'}));
+  const treatments=patients.slice(0,10).map((p,i)=>({id:'tr'+(i+1),patientId:p.id,professional:professionals[i%3],type:['Ortodoncia convencional','Ortodoncia estética','Alineadores','Ortodoncia interceptiva','Retenedores'][i%5],start:shift(-180+i*9),duration:18,value:[2800000,3600000,5200000][i%3],status:i<7?'Activo':i===7?'En seguimiento':'Pendiente',next:shift(i%2?5+i: -2+i),progress:25+i*6,notes:'Seguimiento administrativo de demostración'}));
+  const followups=Array.from({length:15},(_,i)=>({id:'f'+(i+1),treatmentId:'tr'+(i%10+1),last:shift(-35+i),next:shift(i-5),status:i<3?'Vencido':i>12?'Completado':'Próximo',note:''}));
+  const payments=Array.from({length:20},(_,i)=>({id:'pay'+(i+1),patientId:patients[i%10].id,treatmentId:'tr'+(i%10+1),date:shift(-i*2),amount:[180000,250000,320000,150000][i%4],method:['Transferencia','Tarjeta débito','Efectivo'][i%3],status:i%6===0?'Pendiente':'Pagado',concept:i%2?'Cuota mensual':'Control ortodóntico'}));
+  const settings={clinic:'Clínica Dental Sonrisa Perfecta',address:'Calle 10 # 5-42, Neiva, Huila',phone:'+57 300 000 0000',email:'hola@demo-dmo.co',hours:'Lun–Vie, 8:00 a. m. – 6:00 p. m.',professionals};
+  window.DMO_SEED={version:1,patients,appointments,treatments,followups,payments,settings};
+})();
