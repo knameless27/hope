@@ -14,6 +14,8 @@ Demo estática interactiva de gestión administrativa para clínicas odontológi
 - Reportes SVG sin librerías, configuración del negocio y profesionales.
 - Persistencia por navegador con LocalStorage y restauración a datos iniciales.
 - Diseño adaptable y navegación por hash para uso estático.
+- Preparación normativa e interoperabilidad con checklist persistente, estados transparentes y fuentes oficiales enlazadas.
+- Asistente IA demostrativo basado en reglas locales, resumen inteligente por paciente y sugerencias administrativas revisables.
 
 ## Estructura
 
